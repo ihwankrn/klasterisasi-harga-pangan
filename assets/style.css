@@ -1,0 +1,138 @@
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 60%, #134E4A 100%);
+    color: #FFFFFF;
+    padding: 1.75rem 2rem;
+    border-radius: 16px;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.16);
+}
+.hero-banner h1 {
+    color: #FFFFFF;
+    font-size: 1.95rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem 0;
+    line-height: 1.25;
+}
+.hero-banner p {
+    color: #CCFBF1;
+    font-size: 0.98rem;
+    margin: 0 0 1rem 0;
+    max-width: 780px;
+}
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.hero-badge {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #F0FDFA;
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+div[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.95rem 1.1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+div[data-testid="stMetricLabel"] {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+}
+div[data-testid="stMetricValue"] {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.cluster-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    height: 100%;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    margin-bottom: 0.75rem;
+}
+.cluster-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: #0F172A;
+}
+.cluster-card-meta {
+    font-size: 0.82rem;
+    color: #475569;
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+}
+.cluster-card-desc {
+    font-size: 0.84rem;
+    color: #64748B;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.prediction-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.prediction-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+.prediction-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem 0;
+}
+.prediction-desc {
+    color: #334155;
+    font-size: 0.92rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin: 0.25rem 0 0.75rem 0;
+}
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    color: #334155;
+    font-weight: 500;
+}
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}

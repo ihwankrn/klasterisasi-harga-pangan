@@ -14,16 +14,31 @@ Aplikasi web interaktif berbasis **Streamlit** untuk menganalisis dan mengelompo
 ```text
 .
 ├── .streamlit/
-│   └── config.toml                 # Konfigurasi tema & server Streamlit
+│   └── config.toml                     # Konfigurasi tema & server Streamlit
+├── assets/
+│   └── style.css                       # Styling CSS kustom dashboard
+├── data/
+│   ├── data_harga_pangan_clean.csv     # Data historis harga pangan bersih (33.880 baris)
+│   ├── hasil_klaster_provinsi.csv      # Hasil klasterisasi spasial 34 provinsi + PCA
+│   └── hasil_klaster_prov_tahun.csv    # Hasil klasterisasi panel provinsi-tahun (2017–2026)
+├── models/
+│   ├── kmeans_model.pkl                # Model K-Means terlatih (scikit-learn 1.6.1)
+│   └── scaler.pkl                      # StandardScaler terlatih (scikit-learn 1.6.1)
+├── src/
+│   ├── __init__.py
+│   ├── config.py                       # Konstanta path, profil klaster, & helper format
+│   ├── data_loader.py                  # Loader dataset/model (cached) & metadata klaster
+│   ├── components.py                   # Sidebar, hero banner, & KPI card
+│   └── tabs/
+│       ├── __init__.py
+│       ├── eda.py                      # Tab 1: Dashboard EDA Interaktif
+│       ├── clustering.py               # Tab 2: Hasil Klaster K-Means
+│       ├── evolution.py                # Tab 3: Evolusi Klaster Tahunan
+│       └── prediction.py               # Tab 4: Simulasi Prediksi Spasial
 ├── .gitignore
-├── app.py                          # Aplikasi utama Streamlit
-├── data_harga_pangan_clean.csv     # Data historis harga pangan bersih (33.880 baris)
-├── hasil_klaster_provinsi.csv      # Hasil klasterisasi spasial 34 provinsi + PCA
-├── hasil_klaster_prov_tahun.csv    # Hasil klasterisasi panel provinsi-tahun (2017–2026)
-├── kmeans_model.pkl                # Model K-Means terlatih (scikit-learn 1.6.1)
-├── scaler.pkl                      # StandardScaler terlatih (scikit-learn 1.6.1)
-├── requirements.txt                # Daftar dependensi Python
-└── README.md
+├── app.py                              # Entry point utama Streamlit
+├── README.md
+└── requirements.txt                    # Daftar dependensi Python
 ```
 
 ## 🚀 Menjalankan Secara Lokal
