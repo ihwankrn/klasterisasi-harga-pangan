@@ -105,7 +105,7 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
                 x="price_idr_per_kg",
                 y="region",
                 orientation="h",
-                title="Rata-rata Harga per Wilayah (Region)",
+                title="Rata-rata Harga per Wilayah",
                 labels={"price_idr_per_kg": "Rata-rata Harga (Rp/kg)", "region": "Wilayah"},
                 template="plotly_white",
                 color_discrete_sequence=["#0F766E"],
@@ -114,8 +114,8 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
             fig_region.update_traces(textposition="outside", cliponaxis=False)
             fig_region.update_layout(
                 xaxis=dict(tickprefix="Rp ", tickformat=",.0f", gridcolor="#E2E8F0"),
-                margin=dict(l=10, r=60, t=50, b=10),
-                height=380,
+                margin=dict(l=10, r=70, t=55, b=60),
+                height=410,
             )
             st.plotly_chart(fig_region, use_container_width=True)
 
@@ -153,8 +153,8 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
             fig_top.update_traces(textposition="outside", cliponaxis=False)
             fig_top.update_layout(
                 xaxis=dict(tickprefix="Rp ", tickformat=",.0f", gridcolor="#E2E8F0"),
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-                margin=dict(l=10, r=60, t=65, b=10),
-                height=380,
+                legend=dict(orientation="h", yanchor="top", y=-0.18, xanchor="center", x=0.5, title_text=""),
+                margin=dict(l=10, r=70, t=55, b=60),
+                height=410,
             )
             st.plotly_chart(fig_top, use_container_width=True)

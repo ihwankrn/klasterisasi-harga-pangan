@@ -21,8 +21,8 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
 
     def set_preset_values(values_dict: dict) -> None:
         for col_name in price_features:
-            st.session_state[f"sim_{col_name}"] = int(round(float(values_dict[col_name]) / 500.0) * 500)
-        st.session_state["sim_avg_volatility_cv"] = round(float(values_dict["avg_volatility_cv"]), 2)
+            st.session_state[f"sim_{col_name}"] = int(round(float(values_dict[col_name])))
+        st.session_state["sim_avg_volatility_cv"] = round(float(values_dict["avg_volatility_cv"]), 3)
 
     def apply_national_preset() -> None:
         means_dict = {col_name: float(df_prov[col_name].mean()) for col_name in expected_features}
@@ -36,9 +36,9 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
     for col_name in price_features:
         sk = f"sim_{col_name}"
         if sk not in st.session_state:
-            st.session_state[sk] = int(round(float(df_prov[col_name].mean()) / 500.0) * 500)
+            st.session_state[sk] = int(round(float(df_prov[col_name].mean())))
     if "sim_avg_volatility_cv" not in st.session_state:
-        st.session_state["sim_avg_volatility_cv"] = round(float(df_prov["avg_volatility_cv"].mean()), 2)
+        st.session_state["sim_avg_volatility_cv"] = round(float(df_prov["avg_volatility_cv"].mean()), 3)
 
     st.markdown("**Preset Cepat:**")
     pc1, pc2, pc3, pc4 = st.columns(4)
@@ -80,7 +80,8 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
         "Estimasi Nilai Volatilitas Harga (CV)",
         min_value=0.0,
         max_value=1.0,
-        step=0.01,
+        step=0.001,
+        format="%.3f",
         key="sim_avg_volatility_cv",
         help="Koefisien Variasi (rasio simpangan baku terhadap rata-rata harga). Contoh: 0.18 = 18%.",
     )
