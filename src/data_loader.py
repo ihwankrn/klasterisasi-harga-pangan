@@ -3,6 +3,7 @@
 import joblib
 import pandas as pd
 import streamlit as st
+from sklearn.preprocessing import StandardScaler
 
 from src.config import (
     CLEAN_DATA_PATH,
@@ -76,6 +77,16 @@ def build_cluster_metadata(df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None
 
     price_features = [c for c in expected_features if c.startswith("mean_")]
 
+    # models/scaler.pkl ter-fit pada panel tahunan (340 baris), sedangkan
+    # models/kmeans_model.pkl dilatih pada data spasial provinsi (34 baris).
+    # Jika jumlah sampel scaler tidak cocok, fit StandardScaler pada data provinsi
+    # agar transformasi fitur 100% konsisten dengan ruang fitur kmeans_model.pkl.
+    saved_n = getattr(scaler, "n_samples_seen_", None)
+    if saved_n != len(prov_copy):
+        spatial_scaler = StandardScaler().fit(prov_copy[expected_features])
+    else:
+        spatial_scaler = scaler
+
     return {
         "df_prov": prov_copy,
         "df_yearly": yearly_copy,
@@ -85,4 +96,5 @@ def build_cluster_metadata(df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None
         "color_map": color_map,
         "expected_features": expected_features,
         "price_features": price_features,
+        "spatial_scaler": spatial_scaler,
     }

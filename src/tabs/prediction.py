@@ -12,6 +12,7 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
     cluster_info = meta["cluster_info"]
     expected_features = meta["expected_features"]
     price_features = meta["price_features"]
+    active_scaler = meta.get("spatial_scaler", scaler)
 
     st.subheader("🔮 Simulasi Prediksi Klaster Spasial Baru")
     st.write(
@@ -72,7 +73,7 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
         target_col.number_input(
             f"Rata-rata Harga {pretty_feature_name(feat)} (Rp/kg)",
             min_value=0,
-            step=500,
+            step=1,
             key=f"sim_{feat}",
         )
 
@@ -90,7 +91,7 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
         input_values = [st.session_state[f"sim_{col}"] for col in expected_features]
         input_df = pd.DataFrame([input_values], columns=expected_features)
 
-        scaled_input = scaler.transform(input_df)
+        scaled_input = active_scaler.transform(input_df)
         pred_cluster = int(kmeans.predict(scaled_input)[0])
         pred_info = cluster_info[pred_cluster]
         sim_mean_price = float(np.mean([st.session_state[f"sim_{c}"] for c in price_features]))
@@ -112,7 +113,7 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
             unsafe_allow_html=True,
         )
 
-        scaled_provs = scaler.transform(df_prov[expected_features])
+        scaled_provs = active_scaler.transform(df_prov[expected_features])
         distances = np.linalg.norm(scaled_provs - scaled_input[0], axis=1)
         nearest_df = df_prov.copy()
         nearest_df["jarak"] = distances
