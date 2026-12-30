@@ -33,7 +33,7 @@ except Exception as exc:
     )
     st.stop()
 
-meta = build_cluster_metadata(df_prov_raw, df_yearly_raw, scaler)
+meta = build_cluster_metadata(df_prov_raw, df_yearly_raw, scaler, kmeans)
 
 min_year = int(df_clean["year"].min())
 max_year = int(df_clean["year"].max())

@@ -3,6 +3,12 @@
 import joblib
 import pandas as pd
 import streamlit as st
+from sklearn.metrics import (
+    calinski_harabasz_score,
+    davies_bouldin_score,
+    silhouette_samples,
+    silhouette_score,
+)
 from sklearn.preprocessing import StandardScaler
 
 from src.config import (
@@ -33,7 +39,9 @@ def load_models():
     return scaler, kmeans
 
 
-def build_cluster_metadata(df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None, scaler) -> dict:
+def build_cluster_metadata(
+    df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None, scaler, kmeans=None
+) -> dict:
     prov_copy = df_prov.copy()
     prov_copy["cluster"] = prov_copy["cluster"].astype(int)
 
@@ -51,7 +59,9 @@ def build_cluster_metadata(df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None
             "color": tpl["color"],
             "bg": tpl["bg"],
             "desc": tpl["desc"],
+            "recommendation": tpl["recommendation"],
             "count": int(len(sub)),
+            "share_ratio": float(len(sub) / len(prov_copy)),
             "mean_price": float(sub["overall_mean_price"].mean()),
             "mean_cv": float(sub["avg_volatility_cv"].mean()),
             "rank": rank,
@@ -87,6 +97,19 @@ def build_cluster_metadata(df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None
     else:
         spatial_scaler = scaler
 
+    X_scaled = spatial_scaler.transform(prov_copy[expected_features])
+    labels = prov_copy["cluster"].to_numpy()
+    sil_score = float(silhouette_score(X_scaled, labels))
+    sil_samples = silhouette_samples(X_scaled, labels)
+    pos_sil_count = int((sil_samples > 0).sum())
+    pos_sil_ratio = float(pos_sil_count / len(prov_copy))
+    dbi_score = float(davies_bouldin_score(X_scaled, labels))
+    chi_score = float(calinski_harabasz_score(X_scaled, labels))
+    consistency_count = (
+        int((kmeans.predict(X_scaled) == labels).sum()) if kmeans is not None else len(prov_copy)
+    )
+    consistency_ratio = float(consistency_count / len(prov_copy))
+
     return {
         "df_prov": prov_copy,
         "df_yearly": yearly_copy,
@@ -97,4 +120,14 @@ def build_cluster_metadata(df_prov: pd.DataFrame, df_yearly: pd.DataFrame | None
         "expected_features": expected_features,
         "price_features": price_features,
         "spatial_scaler": spatial_scaler,
+        "eval_metrics": {
+            "silhouette_score": sil_score,
+            "positive_silhouette_count": pos_sil_count,
+            "positive_silhouette_ratio": pos_sil_ratio,
+            "davies_bouldin_index": dbi_score,
+            "calinski_harabasz_index": chi_score,
+            "consistency_count": consistency_count,
+            "consistency_ratio": consistency_ratio,
+            "total_provinces": int(len(prov_copy)),
+        },
     }

@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from src.config import format_int, format_rp
+from src.config import format_int, format_num, format_pct_1, format_rp
 
 
 def render_sidebar(
@@ -14,6 +14,7 @@ def render_sidebar(
     n_commodities: int,
 ) -> None:
     ordered_clusters = meta["ordered_clusters"]
+    eval_m = meta["eval_metrics"]
     cluster_info = meta["cluster_info"]
 
     with st.sidebar:
@@ -42,7 +43,7 @@ def render_sidebar(
                 <div style="border-left: 4px solid {info['color']}; padding: 0.35rem 0 0.35rem 0.7rem; margin-bottom: 0.65rem;">
                     <div style="font-weight: 700; font-size: 0.86rem; color: #0F172A;">{info['label']}</div>
                     <div style="font-size: 0.79rem; color: #475569;">
-                        {info['count']} provinsi · Rata-rata {format_rp(info['mean_price'])}/kg
+                        {info['count']} provinsi ({format_pct_1(info['share_ratio'])}) · Rata-rata {format_rp(info['mean_price'])}/kg
                     </div>
                 </div>
                 """,
@@ -62,6 +63,7 @@ def render_hero_and_kpis(
     n_commodities: int,
 ) -> None:
     ordered_clusters = meta["ordered_clusters"]
+    eval_m = meta["eval_metrics"]
 
     st.markdown(
         f"""
@@ -83,9 +85,29 @@ def render_hero_and_kpis(
     )
 
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-    kpi1.metric("Total Observasi", format_int(len(df_clean)))
-    kpi2.metric("Cakupan Wilayah", f"{n_provinces} Provinsi")
-    kpi3.metric("Komoditas Dianalisis", f"{n_commodities} Komoditas")
-    kpi4.metric("Jumlah Klaster K-Means", f"{len(ordered_clusters)} Klaster")
+    kpi1.metric(
+        "Total Observasi",
+        format_int(len(df_clean)),
+        f"Periode {min_year}–{max_year}",
+        delta_color="off",
+    )
+    kpi2.metric(
+        "Cakupan Wilayah",
+        f"{n_provinces} Provinsi",
+        "Seluruh Indonesia",
+        delta_color="off",
+    )
+    kpi3.metric(
+        "Komoditas Dianalisis",
+        f"{n_commodities} Komoditas",
+        "Bahan pokok utama",
+        delta_color="off",
+    )
+    kpi4.metric(
+        "Jumlah Klaster K-Means",
+        f"{len(ordered_clusters)} Klaster",
+        f"Ketepatan penempatan {format_pct_1(eval_m['positive_silhouette_ratio'])} · Sil {format_num(eval_m['silhouette_score'], 3)}",
+        delta_color="off",
+    )
 
     st.write("")

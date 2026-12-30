@@ -31,18 +31,21 @@ TIER_TEMPLATES = [
         "color": "#10B981",
         "bg": "#ECFDF5",
         "desc": "Wilayah sentra produksi dan distribusi relatif lancar dengan tingkat harga pangan paling terjangkau.",
+        "recommendation": "Pertahankan kelancaran distribusi dan lakukan stabilisasi pasokan musiman menjelang hari besar karena volatilitas relatif lebih dinamis.",
     },
     {
         "tier": "Harga Menengah / Transisi",
         "color": "#F59E0B",
         "bg": "#FFFBEB",
         "desc": "Wilayah urban, kepulauan, dan Kalimantan dengan tekanan harga moderat hingga tinggi.",
+        "recommendation": "Pantau komoditas sensitif (cabai, bawang, dan protein) serta optimalkan efisiensi rantai pasok antarwilayah agar harga tidak bergeser ke klaster tinggi.",
     },
     {
         "tier": "Harga Tinggi / Logistik Timur",
         "color": "#EF4444",
         "bg": "#FEF2F2",
         "desc": "Wilayah Indonesia Timur dan perbatasan yang umumnya dipengaruhi tingginya biaya distribusi.",
+        "recommendation": "Prioritaskan efisiensi distribusi/logistik (subsidi angkut & tol laut), penguatan cadangan pangan daerah, dan operasi pasar terarah.",
     },
 ]
 
@@ -57,6 +60,14 @@ def format_int(value: int) -> str:
 
 def format_pct(value: float) -> str:
     return f"{value * 100:.2f}%".replace(".", ",")
+
+
+def format_pct_1(ratio: float) -> str:
+    return f"{ratio * 100:.1f}%".replace(".", ",")
+
+
+def format_num(value: float, decimals: int = 3) -> str:
+    return f"{value:.{decimals}f}".replace(".", ",")
 
 
 def pretty_feature_name(col: str) -> str:

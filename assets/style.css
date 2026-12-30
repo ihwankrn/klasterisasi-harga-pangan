@@ -140,3 +140,54 @@ div[data-testid="stMetricValue"] {
     border-radius: 3px;
     display: inline-block;
 }
+
+.confidence-badge {
+    display: inline-block;
+    margin-top: 0.35rem;
+    margin-bottom: 0.55rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.statement-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 5px solid #0F766E;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.statement-box-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 0.55rem 0;
+}
+.statement-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #334155;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.statement-box li {
+    margin-bottom: 0.35rem;
+}
+
+.eval-statement {
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
+    border-radius: 12px;
+    padding: 0.95rem 1.15rem;
+    margin-top: 0.65rem;
+    margin-bottom: 1rem;
+    color: #134E4A;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}

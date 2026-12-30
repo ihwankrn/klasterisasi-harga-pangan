@@ -3,7 +3,7 @@
 import plotly.express as px
 import streamlit as st
 
-from src.config import format_pct, format_rp, pretty_feature_name
+from src.config import format_num, format_pct, format_pct_1, format_rp, pretty_feature_name
 
 
 def render_clustering_tab(meta: dict) -> None:
@@ -13,6 +13,7 @@ def render_clustering_tab(meta: dict) -> None:
     category_order = meta["category_order"]
     color_map = meta["color_map"]
     price_features = meta["price_features"]
+    eval_m = meta["eval_metrics"]
 
     st.subheader("🧩 Hasil & Profil Klaster Spasial K-Means")
     st.caption(
@@ -28,13 +29,56 @@ def render_clustering_tab(meta: dict) -> None:
                 <div class="cluster-card" style="border-top: 4px solid {info['color']};">
                     <div class="cluster-card-title">{info['label']}</div>
                     <div class="cluster-card-meta">
-                        {info['count']} provinsi · Rata-rata {format_rp(info['mean_price'])}/kg · CV {format_pct(info['mean_cv'])}
+                        {info['count']} provinsi ({format_pct_1(info['share_ratio'])}) · Rata-rata {format_rp(info['mean_price'])}/kg · CV {format_pct(info['mean_cv'])}
                     </div>
                     <p class="cluster-card-desc">{info['desc']}</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
+
+    st.write("")
+    st.markdown("#### Evaluasi Validitas Model K-Means")
+    ev1, ev2, ev3, ev4 = st.columns(4)
+    ev1.metric(
+        "Ketepatan Penempatan Klaster",
+        format_pct_1(eval_m["positive_silhouette_ratio"]),
+        f"{eval_m['positive_silhouette_count']}/{eval_m['total_provinces']} provinsi bersilhouette positif",
+        delta_color="off",
+    )
+    ev2.metric(
+        "Silhouette Score",
+        format_num(eval_m["silhouette_score"], 3),
+        "Rentang -1 s.d. +1 (>0 valid)",
+        delta_color="off",
+    )
+    ev3.metric(
+        "Davies-Bouldin Index (DBI)",
+        format_num(eval_m["davies_bouldin_index"], 3),
+        "Makin rendah makin terpisah",
+        delta_color="off",
+    )
+    ev4.metric(
+        "Konsistensi Centroid Model",
+        format_pct_1(eval_m["consistency_ratio"]),
+        f"{eval_m['consistency_count']}/{eval_m['total_provinces']} cocok dengan model",
+        delta_color="off",
+    )
+    st.markdown(
+        f"""
+        <div class="eval-statement">
+            <strong>📌 Kesimpulan Validitas Model (Unsupervised Learning):</strong>
+            Karena K-Means tidak menggunakan label target latih, kualitas pengelompokan dievaluasi menggunakan
+            metrik validitas internal (<em>Silhouette Score</em>, <em>Davies-Bouldin Index</em>, dan
+            <em>Calinski-Harabasz Index</em> sebesar <strong>{format_num(eval_m['calinski_harabasz_index'], 1)}</strong>).
+            Hasilnya menunjukkan <strong>{eval_m['positive_silhouette_count']} dari {eval_m['total_provinces']} provinsi
+            ({format_pct_1(eval_m['positive_silhouette_ratio'])})</strong> berada lebih dekat ke klasternya sendiri dibandingkan
+            klaster tetangga, serta <strong>{eval_m['consistency_count']} dari {eval_m['total_provinces']} provinsi
+            ({format_pct_1(eval_m['consistency_ratio'])})</strong> konsisten penuh dengan centroid model tersimpan.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.write("")
     pcol1, pcol2 = st.columns([1.05, 1.15])
