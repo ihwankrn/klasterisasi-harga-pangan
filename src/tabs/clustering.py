@@ -37,7 +37,7 @@ def render_clustering_tab(meta: dict) -> None:
             )
 
     st.write("")
-    pcol1, pcol2 = st.columns([1.3, 1.0])
+    pcol1, pcol2 = st.columns([1.05, 1.15])
 
     with pcol1:
         show_labels = st.checkbox("Tampilkan label nama provinsi pada scatter plot", value=False)
@@ -78,13 +78,14 @@ def render_clustering_tab(meta: dict) -> None:
             textfont=dict(size=10, color="#334155"),
         )
         fig_pca.update_layout(
+            separators=",.",
             legend=dict(orientation="h", yanchor="top", y=-0.16, xanchor="center", x=0.5, title_text=""),
             xaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1"),
             yaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1"),
             margin=dict(l=10, r=10, t=50, b=60),
             height=460,
         )
-        st.plotly_chart(fig_pca, use_container_width=True)
+        st.plotly_chart(fig_pca, width="stretch")
 
     with pcol2:
         st.markdown("#### Anggota Provinsi per Klaster")
@@ -114,7 +115,7 @@ def render_clustering_tab(meta: dict) -> None:
                 "Volatilitas (CV)": lambda v: format_pct(v),
             }
         )
-        st.dataframe(styled_members, hide_index=True, use_container_width=True, height=390)
+        st.dataframe(styled_members, hide_index=True, width="stretch", height=390)
 
     st.divider()
     st.markdown("#### Perbandingan Rata-rata Harga 10 Komoditas per Klaster")
@@ -141,10 +142,11 @@ def render_clustering_tab(meta: dict) -> None:
         template="plotly_white",
     )
     fig_profile.update_layout(
+        separators=",.",
         yaxis=dict(tickprefix="Rp ", tickformat=",.0f", gridcolor="#E2E8F0"),
         xaxis=dict(tickangle=-20),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title_text=""),
         margin=dict(l=10, r=10, t=40, b=10),
         height=400,
     )
-    st.plotly_chart(fig_profile, use_container_width=True)
+    st.plotly_chart(fig_profile, width="stretch")

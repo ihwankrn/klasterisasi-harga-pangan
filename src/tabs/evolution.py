@@ -99,13 +99,14 @@ def render_evolution_tab(meta: dict) -> None:
     heatmap_height = max(320, min(900, 120 + len(prov_order) * 22))
     fig_heat.update_layout(
         title="Matriks Pergeseran Klaster Provinsi per Tahun",
+        separators=",.",
         xaxis=dict(title="Tahun", side="top"),
         yaxis=dict(title="", automargin=True),
         template="plotly_white",
         margin=dict(l=10, r=10, t=70, b=20),
         height=heatmap_height,
     )
-    st.plotly_chart(fig_heat, use_container_width=True)
+    st.plotly_chart(fig_heat, width="stretch")
 
     st.markdown("#### Distribusi Jumlah Provinsi per Klaster tiap Tahun")
     counts_yr = (
@@ -131,11 +132,17 @@ def render_evolution_tab(meta: dict) -> None:
         template="plotly_white",
         text="jumlah_provinsi",
     )
-    fig_stack.update_traces(textposition="inside")
+    fig_stack.update_traces(
+        textposition="inside",
+        textangle=0,
+        insidetextanchor="middle",
+        textfont=dict(size=11),
+    )
     fig_stack.update_layout(
+        separators=",.",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title_text=""),
         yaxis=dict(gridcolor="#E2E8F0"),
         margin=dict(l=10, r=10, t=40, b=10),
         height=340,
     )
-    st.plotly_chart(fig_stack, use_container_width=True)
+    st.plotly_chart(fig_stack, width="stretch")

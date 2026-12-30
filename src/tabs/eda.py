@@ -51,7 +51,12 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
         min_row = df_trend.loc[df_trend["price_idr_per_kg"].idxmin()]
 
         m1, m2, m3 = st.columns(3)
-        m1.metric("Rata-rata Harga (Pilihan)", f"{format_rp(avg_val)}/kg")
+        m1.metric(
+            "Rata-rata Harga (Pilihan)",
+            f"{format_rp(avg_val)}/kg",
+            "Sesuai filter aktif",
+            delta_color="off",
+        )
         m2.metric(
             "Harga Tertinggi",
             f"{format_rp(float(max_row['price_idr_per_kg']))}/kg",
@@ -81,13 +86,14 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
         )
         fig_line.update_layout(
             hovermode="x unified",
+            separators=",.",
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, title_text=""),
             yaxis=dict(tickprefix="Rp ", tickformat=",.0f", gridcolor="#E2E8F0"),
             xaxis=dict(gridcolor="#F1F5F9"),
             margin=dict(l=10, r=10, t=65, b=10),
             height=420,
         )
-        st.plotly_chart(fig_line, use_container_width=True)
+        st.plotly_chart(fig_line, width="stretch")
 
     if not df_scope.empty:
         st.markdown(f"#### Perbandingan Nasional — {selected_commodity} ({year_range[0]}–{year_range[1]})")
@@ -113,11 +119,12 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
             )
             fig_region.update_traces(textposition="outside", cliponaxis=False)
             fig_region.update_layout(
+                separators=",.",
                 xaxis=dict(tickprefix="Rp ", tickformat=",.0f", gridcolor="#E2E8F0"),
                 margin=dict(l=10, r=70, t=55, b=60),
                 height=410,
             )
-            st.plotly_chart(fig_region, use_container_width=True)
+            st.plotly_chart(fig_region, width="stretch")
 
         with bcol2:
             prov_avg = (
@@ -152,9 +159,10 @@ def render_eda_tab(df_clean: pd.DataFrame, min_year: int, max_year: int) -> None
             )
             fig_top.update_traces(textposition="outside", cliponaxis=False)
             fig_top.update_layout(
+                separators=",.",
                 xaxis=dict(tickprefix="Rp ", tickformat=",.0f", gridcolor="#E2E8F0"),
                 legend=dict(orientation="h", yanchor="top", y=-0.18, xanchor="center", x=0.5, title_text=""),
                 margin=dict(l=10, r=70, t=55, b=60),
                 height=410,
             )
-            st.plotly_chart(fig_top, use_container_width=True)
+            st.plotly_chart(fig_top, width="stretch")

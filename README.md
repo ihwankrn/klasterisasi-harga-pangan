@@ -2,6 +2,8 @@
 
 Aplikasi web interaktif berbasis **Streamlit** untuk menganalisis dan mengelompokkan pola harga bahan pangan di **34 provinsi Indonesia** (10 komoditas utama, periode **2017–2026**) menggunakan pendekatan **CRISP-DM**, algoritma **K-Means**, dan visualisasi **PCA 2D**.
 
+> 🌐 **Live Demo:** [klasterisasi-harga-pangan.streamlit.app](https://klasterisasi-harga-pangan.streamlit.app/)
+
 ## ✨ Fitur Utama
 
 1. **📊 Dashboard EDA Interaktif** — Eksplorasi tren harga komoditas per provinsi dan rentang tahun, ringkasan metrik rata-rata/tertinggi/terendah, perbandingan antarwilayah (*region*), serta Top 5 provinsi termahal dan termurah.
@@ -59,7 +61,7 @@ Aplikasi web interaktif berbasis **Streamlit** untuk menganalisis dan mengelompo
 2. Buka [share.streamlit.io](https://share.streamlit.io) dan login menggunakan akun GitHub.
 3. Klik **Create app** → **Deploy a public app from GitHub**.
 4. Atur konfigurasi:
-   - **Repository:** `<username>/<nama-repo>`
+   - **Repository:** `ihwankrn/klasterisasi-harga-pangan`
    - **Branch:** `main`
    - **Main file path:** `app.py`
    - **Advanced settings → Python version:** `3.11` atau `3.12`
@@ -68,3 +70,4 @@ Aplikasi web interaktif berbasis **Streamlit** untuk menganalisis dan mengelompo
 ## 📝 Catatan Teknis
 
 - Model `.pkl` (`scaler.pkl` dan `kmeans_model.pkl`) dilatih dengan `scikit-learn==1.6.1` dan NumPy 2.x sehingga versi pada `requirements.txt` di-pin agar proses pemuatan model tetap stabil di server cloud.
+- File `models/scaler.pkl` ter-fit pada panel tahunan (340 baris), sedangkan `models/kmeans_model.pkl` dilatih pada data spasial provinsi (34 baris). Secara otomatis `src/data_loader.py` menyinkronkan `StandardScaler` pada data 34 provinsi agar hasil prediksi Tab 4 konsisten **34/34 provinsi** dengan label di `data/hasil_klaster_provinsi.csv`.

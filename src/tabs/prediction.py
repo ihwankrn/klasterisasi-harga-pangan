@@ -43,27 +43,27 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
 
     st.markdown("**Preset Cepat:**")
     pc1, pc2, pc3, pc4 = st.columns(4)
-    pc1.button("🌐 Rata-rata Nasional", on_click=apply_national_preset, use_container_width=True)
+    pc1.button("🌐 Rata-rata Nasional", on_click=apply_national_preset, width="stretch")
     if "Jawa Timur" in df_prov["province_name"].values:
         pc2.button(
             "🟢 Contoh: Jawa Timur",
             on_click=apply_province_preset,
             args=("Jawa Timur",),
-            use_container_width=True,
+            width="stretch",
         )
     if "DKI Jakarta" in df_prov["province_name"].values:
         pc3.button(
             "🟡 Contoh: DKI Jakarta",
             on_click=apply_province_preset,
             args=("DKI Jakarta",),
-            use_container_width=True,
+            width="stretch",
         )
     if "Papua" in df_prov["province_name"].values:
         pc4.button(
             "🔴 Contoh: Papua",
             on_click=apply_province_preset,
             args=("Papua",),
-            use_container_width=True,
+            width="stretch",
         )
 
     st.write("")
@@ -87,7 +87,7 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
         help="Koefisien Variasi (rasio simpangan baku terhadap rata-rata harga). Contoh: 0.18 = 18%.",
     )
 
-    if st.button("🔮 Prediksi Klaster", type="primary", use_container_width=True):
+    if st.button("🔮 Prediksi Klaster", type="primary", width="stretch"):
         input_values = [st.session_state[f"sim_{col}"] for col in expected_features]
         input_df = pd.DataFrame([input_values], columns=expected_features)
 
@@ -138,4 +138,4 @@ def render_prediction_tab(meta: dict, scaler, kmeans) -> None:
             }
         )
         st.markdown("#### 3 Provinsi Paling Mirip dengan Simulasi Anda")
-        st.dataframe(styled_top3, hide_index=True, use_container_width=True)
+        st.dataframe(styled_top3, hide_index=True, width="stretch")
